@@ -1,130 +1,157 @@
-# Paper-03 — Self-Supervised Foundation Model for Mammography
+# Density-Aware Mammography Foundation Model Benchmark
 
-## Working Title (draft, M0)
-**Self-Supervised Pretraining and Density-Aware Fine-Tuning of Foundation Models for Breast Cancer Detection on Multi-Source Mammography**
+Code repository for SompenTech BU3 paper-03. Benchmarks public foundation
+models on mammography with a density-aware focal loss and cross-population
+validation.
 
-> Final title locked at M4 after results.
+## What this codebase does
 
----
+Fine-tunes 5 publicly released foundation models on mammography classification:
 
-## 1. Project Identity
+- ResNet-50 (ImageNet, torchvision)
+- DINOv2-Base (Meta)
+- RAD-DINO (Microsoft, chest X-ray)
+- Mammo-CLIP B2 / B5 (Stanford / batmanLab, MICCAI 2024)
+- Mammo-FM batmanlab / ASU (batmanLab, 2025)
 
-| Field | Value |
-|---|---|
-| Paper ID | paper-03 |
-| BU | BU3 — Research & Publication |
-| Status | **M2 unlocked 2026-04-27** — Proposal v3 CEO-approved, methodology lock + preprocessing in progress |
-| Execution Plan | TURBO (parallel-everything, multi-GPU burst, concurrent writing) |
-| Total Budget | $4,200-4,800 USD (cloud + APC + extras) |
-| Target Journal | **Diagnostics (MDPI)** — Q1, IF ~3.6 |
-| Target Special Issue | **Frontline of Breast Imaging** (Diagnostics SI Y60S2Z2Y6Z, deadline 2026-07-31, Editor: Prof. Gary J. Whitman, MD Anderson) |
-| Domain | AI / ML, Biomedical Engineering, Medical Imaging |
-| Authors (planned) | Somprasonk Gabbualoy (CEO), Pattarapong Phasukit, Supan Tungjitkusolmun |
-| Affiliation | SompenTech Co., Ltd. + KMITL |
-| Compute | Cloud GPU (provider TBD, budget pending CEO approval) |
-| Deadline | No hard deadline. Internal pacing target: submit Oct 2026 |
+It supports three loss variants (cross-entropy, focal, density-aware focal),
+six controlled ablations (A1 through A6), a cross-population transfer matrix,
+and a full statistical analysis stack (DeLong CI, BCa bootstrap,
+Benjamini-Hochberg FDR, Brier score, ECE, sensitivity at fixed specificity).
 
----
+## Datasets
 
-## 2. Research Question (M0 draft)
+This repository **does not** ship the data. Download the public datasets
+yourself and place them under your local `data/raw/` directory:
 
-**Primary RQ:** Can self-supervised pretraining on multi-source mammography improve cross-population generalization of breast cancer detection compared to ImageNet-pretrained baselines?
-
-**Sub-questions:**
-1. Which SSL objective (DINOv2 / MAE / SimCLR / iBOT) is most effective for mammography representation learning?
-2. Does breast-density-aware fine-tuning loss improve performance on minority density groups (BI-RADS 4)?
-3. How well does the pretrained representation transfer across populations (US ↔ Vietnam)?
-
----
-
-## 3. Datasets (planned)
-
-**Plan DIAMOND core (Day 1 acquisition, no blocking):**
-
-| Dataset | Role | Size | Format | Access | Priority |
-|---|---|---|---|---|---|
-| **CBIS-DDSM** | Main training + held-out test | 3,103 cases (~10K images) | DICOM, biopsy-confirmed mass/calc + segmentation | TCIA — free signup | 🔴 Critical Day 1 |
-| **CMMD** | Cross-population validation (Chinese cohort) | 1,775 patients | DICOM, biopsy-confirmed | TCIA — free signup | 🔴 Critical Day 1 |
-| **RSNA Screening 2023** | External validation (stratified ~15K subset) | ~54,000 images full set | DICOM, cancer label | Kaggle — free | 🔴 Critical Day 1 |
-| **INbreast** | Bonus small high-quality cohort | 115 cases | Full-field DICOM | Email request to U. Porto | 🟡 Bonus |
-| ~~VinDr-Mammo~~ | ~~Vietnamese cohort~~ | — | — | — | ❌ Skipped 2026-04-27 (CITI overhead vs +2-3% acceptance not worth it) |
-
----
-
-## 4. Method (M0 — Plan TURBO)
-
-**Skip own SSL pretraining.** Use existing pretrained foundation models. Focus on benchmark + density-aware loss + cross-population.
-
-```
-Stage 1 — Foundation Model Benchmark
-  Models: Mammo-CLIP, RadDINO, DINOv2, ImageNet ResNet-50 (baseline)
-  All weights pretrained by others (free, open)
-  Fine-tune each on CBIS-DDSM labeled data
-  Compute: 4× A100 80GB parallel, ~3-4 days
-  
-Stage 2 — Density-Aware Focal Loss (Main Novelty)
-  Proposed loss: weighted focal + BI-RADS density auxiliary task
-  Compare vs standard CE + standard focal
-  Apply to best foundation model from Stage 1
-  Compute: 1× A100, ~2 days
-
-Stage 3 — Cross-Population Validation
-  Train: CBIS-DDSM (US) → Test: CMMD (Chinese) + RSNA + INbreast
-  Transfer matrix analysis
-  Domain adaptation ablation
-  Compute: parallel runs on 4× A100, ~3 days
-
-Stage 4 — Ablations and Calibration
-  - Foundation model comparison (Stage 1 results)
-  - Density-aware loss on/off
-  - Per-density subgroup analysis (BI-RADS 1-4)
-  - Calibration curves + Brier score + ECE
-  - Failure case analysis
-  Compute: 4× A100 parallel, ~2 days
-```
-
-**Total experiments: ~10-12 days on 4× A100 cloud burst**
-
----
-
-## 5. Milestone Tracker (Plan TURBO)
-
-| Milestone | Target Date | Status | Owner | Output |
+| Dataset | Source | Cases | Format | License |
 |---|---|---|---|---|
-| M0 — Topic, plan, budget locked | 2026-04-27 | 🟢 Done | 🔬 Pod + CEO | Plan TURBO, budget $4,200-4,800 approved |
-| M1 — Lit review + proposal v3 CEO-approved | 2026-05-15 | ✅ Done 2026-04-27 | 🔬 Pod + 🏢 Khaitoon | 87 papers indexed, proposal v3 (Scispace ~12-15%), Methods+Related Work+Intro pre-drafted |
-| M2 — Method locked + preprocessing pipeline | 2026-06-08 | ⚪ Pending | 🔬 Pod + 📊 Mossiinaja | Pipeline ready, baselines reproduced |
-| M3 — Experiments + ablations (4× A100 burst) | 2026-06-29 | ⚪ Pending | 📊 Mossiinaja + 🔬 Pod | All metrics, ablations, calibration, failure analysis |
-| M4 — Draft v1 (concurrent writing) | 2026-07-20 | ⚪ Pending | ✍️ Claudy | 8-section MDPI Diagnostics format |
-| M5 — Revised + Scispace ≤ 20% | 2026-08-03 | ⚪ Pending | ✍️ Claudy + 🔍 ตาดี | Internal review pass, AI score check |
-| M6 — Submit to Diagnostics SI "Frontline of Breast Imaging" | **2026-07-31** | ⚪ Pending | 🏢 Khaitoon | Cover letter, manuscript, ethics, ORCID |
-| M7 — Reviewer Response | ~2026-09 | ⚪ Pending | 🔬 Pod + ✍️ Claudy | Rebuttal + revision |
-| M8 — Accept / Publish | ~2026-10-11 | ⚪ Pending | 🏢 Khaitoon | Final published version + APC payment |
+| CBIS-DDSM | TCIA: https://www.cancerimagingarchive.net/collection/cbis-ddsm/ | 3,103 (1,566 patients) | DICOM | CC BY 3.0 |
+| CMMD (Chinese Mammography Database) | TCIA: https://www.cancerimagingarchive.net/collection/cmmd/ | 1,775 patients | DICOM | CC BY 4.0 |
+| RSNA Screening Mammography 2023 | Kaggle: https://www.kaggle.com/competitions/rsna-breast-cancer-detection (or HF mirror: shawn24/RSNA-Breast-Cancer-detection-from-mammograms-PNG, CC BY 4.0) | ~54K images (use ~15K stratified subset) | DICOM (Kaggle) or PNG (HF) | Competition terms / CC BY 4.0 |
+| INbreast (optional) | Email request to medicalresearch@inegi.up.pt | 115 cases | DICOM | Research-only |
 
----
+For TCIA datasets, install the NBIA Data Retriever and open the `.tcia`
+manifest file. For Kaggle, install `kaggle` CLI and accept competition rules
+first. For the HF RSNA mirror, use `huggingface_hub.hf_hub_download`.
 
-## 6. Open Items
+## Pretrained weights
 
-- [ ] CEO approve cloud compute budget (estimated $1,000-1,500 USD for full project)
-- [ ] CEO confirm co-authors (KMITL collaboration?)
-- [ ] CEO/Pod complete CITI training for PhysioNet credentialed access
-- [ ] Sign up TCIA account
-- [ ] Apply VinDr-Mammo access via PhysioNet
-- [ ] Scan Diagnostics Special Issues calendar near M5
+The 5 foundation models are loaded from public sources. Default search paths
+match `pretrained_weights/<org>__<model>/`. The Mammo-CLIP and Mammo-FM
+loaders pull from HuggingFace `shawn24/Mammo-CLIP` and `batmanLab/Mammo-FM`
+respectively. RAD-DINO is at `microsoft/rad-dino`. DINOv2-Base is at
+`facebook/dinov2-base`. ResNet-50 ships with torchvision.
 
----
+## Repository structure
 
-## 7. Style and Compliance
+```
+training/
+├── preprocessing.py             DICOM read, breast-region crop, resize, CLAHE.
+├── datasets.py                  Unified MammographyDataset across 3 cohorts.
+├── losses.py                    StandardFocalLoss, DensityAwareFocalLoss.
+├── stats_utils.py               DeLong CI, BCa bootstrap, BH-FDR, ECE, etc.
+├── test_stats_utils.py          pytest suite, 33/33 pass.
+├── density_classifier.py        4-class BI-RADS density classifier (M2 aux).
+├── density_classifier_README.md
+├── finetune.py                  6-backbone fine-tuning entrypoint, MPS-aware.
+├── mammo_clip_loader.py         lukemelas-based Mammo-CLIP loader.
+├── mammo_clip_loader_README.md
+├── mammo_fm_loader.py           lukemelas-based Mammo-FM loader.
+├── mammo_fm_loader_README.md
+└── configs/                     Hydra-style ablation YAMLs.
+    ├── base.yaml
+    ├── a1_backbones.yaml
+    ├── a2_loss.yaml
+    ├── a3_aux_weight.yaml
+    ├── a4_resolution.yaml
+    ├── a5_mass_calc.yaml
+    ├── a6_pretrain_domain.yaml
+    ├── cross_population.yaml
+    ├── dispatch.py              Emits python finetune.py ... commands.
+    └── README.md
+```
 
-- All text follows MDPI Diagnostics style (numbered citations, IMRaD structure)
-- **No em-dash anywhere in manuscript text** (Scispace AI compliance + CEO mandate)
-- Scispace AI score must be ≤ 20% before submission (humanization workflow per BU3 CLAUDE.md)
-- Word count target: 6,000-8,000 main text
-- References target: 50-80
-- All experiments must be reproducible (seeds, code, configs in `training/`)
+## Setup
 
----
+Tested on macOS (Apple Silicon) and Linux with CUDA. Python 3.10+.
 
-## 8. Notes
+```bash
+pip install torch torchvision transformers timm
+pip install pydicom opencv-python pandas openpyxl
+pip install efficientnet-pytorch omegaconf
+pip install tensorboard pytest scikit-learn
+pip install huggingface_hub kaggle
+```
 
-This paper is a from-scratch effort. The legacy dataset at `~/Desktop/PhD.Paper/mamogram/` (224×224 JPEG, DPHI/Kaggle aggregated) was assessed insufficient for Q1 due to image format and provenance issues. Paper-03 builds entirely on public DICOM datasets with proper IRB-cleared sources.
+## Quick start
+
+Smoke test (synthetic data, no downloads required):
+
+```bash
+cd training
+python finetune.py --backbone smoke --smoke_test --epochs 1 --batch_size 4 \
+    --output_dir /tmp/finetune_smoke
+```
+
+Real backbone smoke test (requires foundation model weights cached locally):
+
+```bash
+python mammo_clip_loader.py    # Loads B2 + B5, runs forward pass.
+python mammo_fm_loader.py      # Loads batmanlab + ASU variants.
+```
+
+Statistical utilities tests:
+
+```bash
+python -m pytest test_stats_utils.py -v
+```
+
+Ablation dispatch (A1 backbone benchmark example):
+
+```bash
+python configs/dispatch.py --config configs/a1_backbones.yaml --print
+```
+
+## Statistical analysis stack
+
+`stats_utils.py` implements:
+
+- DeLong CI for single AUC (Sun and Xu 2014, midrank fast algorithm)
+- DeLong paired test for AUC differences
+- BCa bootstrap with bias correction and acceleration
+- Benjamini-Hochberg FDR for the 288-cell subgroup table
+- Holm-Bonferroni FWER for pairwise H1 contrasts
+- Brier score and ECE with bootstrap CIs
+- Sensitivity at fixed specificity (90 percent and 95 percent operating points)
+- Pairwise McNemar test with continuity correction
+
+All 33 unit tests pass against synthetic data and sklearn references.
+
+## Compute
+
+Local development on Apple Silicon uses MPS automatically (`get_device()`
+returns `mps` when CUDA is unavailable but MPS is built). The cloud burst
+plan targets 4 x A100 80 GB for ablation sweeps; total 186 runs, ~238
+single-A100 hours, approximately 60 cluster hours when running 4-way
+parallel.
+
+## Citation
+
+A peer-reviewed paper is in preparation. Citation will be updated when the
+paper is accepted. For now, please cite this repository directly:
+
+```
+SompenTech Co., Ltd. (2026). Density-Aware Mammography Foundation Model
+Benchmark. https://github.com/sommossgl/paper-03-density-aware-mammography
+```
+
+## License
+
+MIT (see LICENSE).
+
+## Contact
+
+SompenTech Co., Ltd. + KMITL (King Mongkut's Institute of Technology
+Ladkrabang). For collaboration inquiries, open a GitHub issue or contact
+the corresponding author.

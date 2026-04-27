@@ -1,16 +1,21 @@
 # =================================================================
 # paper-03 .gitignore
 # =================================================================
-# Excludes: large datasets, cached preprocessed arrays, pretrained
-# weights, credentials, and OS noise. Keep source code, drafts,
-# literature notes, configs, and documentation.
+# Code-only repository. Excludes: paper documents, datasets,
+# cached preprocessed arrays, pretrained weights, credentials,
+# correspondence, submission notes, literature reviews, and OS noise.
 
-# ---- Datasets (downloaded from TCIA / Kaggle / HuggingFace) -----
-data/raw/
-data/processed/preproc_cache/
+# ---- Paper documents (NOT tracked — kept locally only) ----------
+drafts/
+literature_notes/
+correspondence/
+submissions/
+references/
+data/
 
-# Small CSVs and label files are OK to track if needed; comment out
-# the broader rule above and use specific exclusions if desired.
+# Note: dataset download instructions live in README.md and
+# training/configs/README.md. The actual data, processed cache,
+# and bibliography never enter version control.
 
 # ---- Pretrained foundation model weights (8+ GB) ----------------
 training/pretrained_weights/
