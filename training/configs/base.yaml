@@ -1,0 +1,56 @@
+# =====================================================================
+# base.yaml
+# Paper-03, MDPI Diagnostics SI submission. Common settings shared
+# across A1-A6 ablations and the cross-population matrix. Override any
+# field per ablation using Hydra-style dotpath syntax, e.g.
+#   training.batch_size=16  model.backbone=mammo_clip
+#
+# Owner: Mossiinaja (Data Analyst, BU3)
+# Reference: methods_v1.md sections 3.4, 3.6, 3.10; research_proposal_v3.md
+# =====================================================================
+
+defaults:
+  dataset: cbis-ddsm
+  mode: cached_npy           # use cached numpy after preprocessing pass
+  target_size: 1024          # backbone-specific overrides may flip to 518
+  image_dir: null            # null leaves manifest paths absolute
+  manifest: paper-03/data/cbis_train.csv
+  val_manifest: paper-03/data/cbis_val.csv
+  require_density: false     # only the density-aware loss runs need true
+  clahe: false               # toggled per backbone in some cells
+
+training:
+  epochs: 50
+  warmup_epochs: 2
+  batch_size: 32             # per-GPU; effective 128 across 4xA100
+  learning_rate: 1.0e-4
+  min_lr: 1.0e-6
+  weight_decay: 0.05
+  loss_type: ce              # default; overridden per ablation
+  focal_alpha: 0.25
+  focal_gamma: 2.0
+  aux_weight: 0.0
+  early_stop_patience: 8
+  num_workers: 8
+  no_amp: false              # AMP on by default (fp16 + GradScaler)
+
+model:
+  backbone: resnet50         # overridden per cell
+  freeze_backbone: false
+  use_density_head: false    # auto-enabled when aux_weight > 0
+  mammo_clip_variant: b5
+  mammo_clip_in_chans: 3
+  mammo_fm_variant: batmanlab
+  mammo_fm_in_chans: 3
+
+logging:
+  log_every: 50
+  output_dir: runs/exp_default
+
+# Three seeds per cell so we can report mean and 95% bootstrap BCa CI.
+ablation_seeds: [42, 123, 7]
+
+# Folds reference the patient-disjoint GroupKFold over CBIS-DDSM.
+# Five folds per methods_v1 section 3.3; one fold is the held-out test
+# partition, four feed train and validation rotation.
+cv_folds: 5

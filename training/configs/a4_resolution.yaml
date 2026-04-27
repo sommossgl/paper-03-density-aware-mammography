@@ -1,0 +1,60 @@
+# =====================================================================
+# A4 Input resolution ablation
+# Hypothesis: 1024 should be at least on par with 518 once the breast
+#   crop, normalization, and augmentations are stable. Mammo-CLIP B5
+#   retains its 518 pretraining recipe; running it at 1024 is a stress
+#   test of resolution generalisation, NOT a recommendation. ResNet-50
+#   has no fixed-resolution prior.
+# 2 resolutions x 2 backbones x 3 seeds = 12 runs.
+# Estimated GPU-hours: 18 (single-A100 wall; ~5 cluster-hours on 4xA100).
+# Cost: 18 * 1.89 = $34.
+# Reference: methods_v1.md section 3.2, 3.9 A4.
+# Owner: Mossiinaja; reviewer Khaitoon.
+#
+# Caveat: the recommended resolutions per backbone are
+#   * ResNet-50  -> 1024 (upsample from 224 native)
+#   * Mammo-CLIP B5 -> 518 (matches MICCAI 2024 pretraining)
+#   * DINOv2 ViT-B/14 -> 518 (patch-14 grid)
+#   * RAD-DINO -> 518
+# Forcing Mammo-CLIP to 1024 is reported but not used as a
+# recommendation; the cell exists to characterise the sensitivity.
+# =====================================================================
+
+inherit: base.yaml
+
+ablation:
+  name: a4_resolution
+  hypothesis: resolution_sensitivity
+  fixed:
+    defaults.dataset: cbis-ddsm
+    training.loss_type: ce
+    cv_folds: 1
+
+resolution_grid: [518, 1024]
+
+runs:
+  - id: a4_resnet50_518
+    model.backbone: resnet50
+    defaults.target_size: 518
+    notes: "ResNet-50 at 518 (smaller upsample from 224 native)."
+
+  - id: a4_resnet50_1024
+    model.backbone: resnet50
+    defaults.target_size: 1024
+    notes: "ResNet-50 at 1024 (paper-default for ResNet-50)."
+
+  - id: a4_mammoclip_518
+    model.backbone: mammo_clip
+    model.mammo_clip_variant: b5
+    defaults.target_size: 518
+    training.batch_size: 16
+    notes: "Mammo-CLIP B5 at the recommended pretraining resolution."
+
+  - id: a4_mammoclip_1024
+    model.backbone: mammo_clip
+    model.mammo_clip_variant: b5
+    defaults.target_size: 1024
+    training.batch_size: 8
+    notes: |
+      Mammo-CLIP B5 at 1024 is OUT-OF-SPEC for the pretraining recipe.
+      Reported as a sensitivity check only. bs=8 to avoid OOM at 1024.

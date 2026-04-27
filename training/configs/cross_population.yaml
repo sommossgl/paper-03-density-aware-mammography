@@ -1,0 +1,76 @@
+# =====================================================================
+# Cross-population transfer matrix
+# Hypothesis: H3. CBIS-trained model loses AUC on CMMD (Chinese, biopsy
+#   enriched, ~70% malignant) and on RSNA (US screening, ~2% prevalence)
+#   relative to the CBIS held-out cell. Reverse-direction transfers and
+#   prevalence-balanced subsamples disentangle population shift from
+#   prevalence shift.
+#
+# Cells (each x 3 seeds):
+#   1. CBIS -> CMMD                    (3 runs)
+#   2. CBIS -> RSNA                    (3 runs)
+#   3. CMMD -> CBIS reverse arrow      (3 runs)
+#   4. CBIS -> CMMD prevalence-balanced (3 runs)
+# Total: 4 setups x 3 seeds = 12 runs.
+# Estimated GPU-hours: 14 (single-A100 wall; ~4 cluster-hours on 4xA100).
+# Cost: 14 * 1.89 = $26.
+#
+# Top backbone is treated as a placeholder: substitute the A1 winner
+# once the Stage-1 ranking is locked. Density-aware loss is locked in
+# (loss_type = daf, aux_weight = 0.5) per H3 spec.
+#
+# Reference: methods_v1.md sections 3.8; research_proposal_v3.md section 6.3.
+# Owner: Mossiinaja; reviewer Khaitoon.
+# =====================================================================
+
+inherit: base.yaml
+
+ablation:
+  name: cross_population
+  hypothesis: H3
+  fixed:
+    training.loss_type: daf
+    model.use_density_head: true
+    training.aux_weight: 0.5
+    defaults.require_density: true
+    cv_folds: 1
+    model.backbone: mammo_clip
+    model.mammo_clip_variant: b5
+    defaults.target_size: 518
+    training.batch_size: 16
+
+runs:
+  - id: xpop_cbis_to_cmmd
+    defaults.dataset: cbis-ddsm
+    defaults.manifest: paper-03/data/cbis_combined_train.csv
+    defaults.val_manifest: paper-03/data/cmmd_test.csv
+    notes: |
+      Train on CBIS combined, test on full CMMD. Density labels on the
+      CMMD side come from the auxiliary classifier (Cohen's kappa
+      reported in the table caption).
+
+  - id: xpop_cbis_to_rsna
+    defaults.dataset: cbis-ddsm
+    defaults.manifest: paper-03/data/cbis_combined_train.csv
+    defaults.val_manifest: paper-03/data/rsna_15k_test.csv
+    notes: |
+      Train on CBIS combined, test on the 15K stratified RSNA subset.
+      Sensitivity at 95% specificity is the headline operating point.
+
+  - id: xpop_cmmd_to_cbis
+    defaults.dataset: cmmd
+    defaults.manifest: paper-03/data/cmmd_train.csv
+    defaults.val_manifest: paper-03/data/cbis_combined_val.csv
+    notes: |
+      Reverse direction. Reported as secondary in the manuscript per
+      methods_v1 section 3.8.
+
+  - id: xpop_cbis_to_cmmd_prev_balanced
+    defaults.dataset: cbis-ddsm
+    defaults.manifest: paper-03/data/cbis_combined_train.csv
+    defaults.val_manifest: paper-03/data/cmmd_prev_balanced_test.csv
+    notes: |
+      Same train cohort as cell 1, but the CMMD test set is sub-sampled
+      to ~40% malignant matched to CBIS prevalence. Paired bootstrap on
+      the sampled-versus-natural difference isolates the population
+      shift from the prevalence shift component.

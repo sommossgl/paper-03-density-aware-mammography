@@ -1,0 +1,74 @@
+# =================================================================
+# paper-03 .gitignore
+# =================================================================
+# Excludes: large datasets, cached preprocessed arrays, pretrained
+# weights, credentials, and OS noise. Keep source code, drafts,
+# literature notes, configs, and documentation.
+
+# ---- Datasets (downloaded from TCIA / Kaggle / HuggingFace) -----
+data/raw/
+data/processed/preproc_cache/
+
+# Small CSVs and label files are OK to track if needed; comment out
+# the broader rule above and use specific exclusions if desired.
+
+# ---- Pretrained foundation model weights (8+ GB) ----------------
+training/pretrained_weights/
+training/density_ckpts/
+
+# ---- Credentials (Kaggle, etc.) -- NEVER commit -----------------
+credentials/
+
+# ---- Local experiment outputs -----------------------------------
+training/runs/
+runs/
+checkpoints/
+*.pt
+*.tar
+*.bin
+*.safetensors
+# Allow small test fixtures if needed:
+!training/configs/*.yaml
+
+# ---- Python build artifacts -------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.pytest_cache/
+.coverage
+.tox/
+.venv/
+venv/
+env/
+ENV/
+
+# ---- Jupyter --------------------------------------------------
+.ipynb_checkpoints/
+
+# ---- Temporary files ------------------------------------------
+*.log
+*.tmp
+*.swp
+*~
+*.orig
+*.rej
+
+# ---- macOS noise ----------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# ---- IDE config -----------------------------------------------
+.vscode/
+.idea/
+*.code-workspace
+
+# ---- HuggingFace cache ---------------------------------------
+.cache/
+
+# ---- Specific files to never commit --------------------------
+# Email contents may contain personal info, but our templates are
+# generic; we keep correspondence/ tracked for reproducibility.

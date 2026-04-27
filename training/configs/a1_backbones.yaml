@@ -1,0 +1,73 @@
+# =====================================================================
+# A1 Backbone benchmark
+# Hypothesis: H1 (foundation-model superiority). Best foundation model
+#   on CBIS held-out exceeds ImageNet ResNet-50 by AUC >= 0.03.
+# Six backbones x 5 folds x 3 seeds = 90 runs.
+# Estimated GPU-hours: 110 (total across all 90 cells, single-A100 wall
+#   time; roughly 28 cluster-hours on 4xA100 in parallel).
+# Cost at $1.89/hr per A100: 110 * 1.89 = $208.
+# Reference: methods_v1.md section 3.4; research_proposal_v3.md section 4.
+# Owner: Mossiinaja (Data Analyst, BU3); reviewer Khaitoon.
+# =====================================================================
+
+inherit: base.yaml
+
+ablation:
+  name: a1_backbones
+  hypothesis: H1
+  fixed:
+    training.loss_type: ce
+    training.aux_weight: 0.0
+    model.use_density_head: false
+    defaults.dataset: cbis-ddsm
+
+# Each row is one (backbone, resolution, freeze) cell. Sweep multiplies
+# by cv_folds (5) and ablation_seeds (3). Six rows -> 90 runs total.
+runs:
+  - id: a1_resnet50
+    model.backbone: resnet50
+    defaults.target_size: 1024
+    model.freeze_backbone: false
+    notes: "ImageNet sanity baseline. Native 224, upsampled to 1024."
+
+  - id: a1_dinov2_b14
+    model.backbone: dinov2_b14
+    defaults.target_size: 518
+    model.freeze_backbone: false
+    notes: "DINOv2 ViT-B/14, patch-14 grid prefers 518."
+
+  - id: a1_rad_dino
+    model.backbone: rad_dino
+    defaults.target_size: 518
+    model.freeze_backbone: false
+    notes: "Microsoft RAD-DINO chest X-ray pretraining. First mammography evaluation."
+
+  - id: a1_mammo_clip_b5
+    model.backbone: mammo_clip
+    model.mammo_clip_variant: b5
+    defaults.target_size: 518
+    model.freeze_backbone: false
+    training.batch_size: 16
+    notes: "Mammo-CLIP B5 vision tower. 518 is the pretraining recipe; bs=16 to fit memory."
+
+  - id: a1_mammo_fm
+    model.backbone: mammo_fm
+    model.mammo_fm_variant: batmanlab
+    defaults.target_size: 518
+    model.freeze_backbone: false
+    training.batch_size: 16
+    gated_on_release: true
+    notes: "Drop the cell if open weights are not posted by M2."
+
+  - id: a1_mammo_dino
+    model.backbone: mammo_dino
+    defaults.target_size: 1024
+    model.freeze_backbone: false
+    gated_on_release: true
+    notes: "Drop the cell if open weights are not posted by M2 (preprint-only as of 2026-04)."
+
+# Per-row dispatch produces:
+#   for fold in 0..4:
+#     for seed in [42, 123, 7]:
+#       python finetune.py --backbone {backbone} --fold {fold} --seed {seed} \
+#         --output_dir runs/a1/{id}/fold{fold}_seed{seed} ...

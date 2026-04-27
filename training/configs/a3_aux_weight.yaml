@@ -1,0 +1,52 @@
+# =====================================================================
+# A3 Auxiliary task weight lambda
+# Hypothesis: Tests the auxiliary-task variant of the density-aware
+#   formulation. Total loss L = L_main + lambda * L_aux_density.
+#   We expect lambda = 0 (no aux head) to underperform the joint
+#   training cells (lambda > 0) on calibration metrics, and we want to
+#   find the lambda that maximises BI-RADS-d sensitivity without
+#   hurting aggregate AUC.
+# 4 lambda values x 2 backbones x 3 seeds = 24 runs.
+# Loss type fixed to daf throughout.
+# Estimated GPU-hours: 30 (single-A100 wall; ~8 cluster-hours on 4xA100).
+# Cost: 30 * 1.89 = $57.
+# Reference: methods_v1.md section 3.5, 3.9 A2; research_proposal_v3 6.2.
+# Owner: Mossiinaja; reviewer Pod.
+# =====================================================================
+
+inherit: base.yaml
+
+ablation:
+  name: a3_aux_weight
+  hypothesis: H2_aux_variant
+  fixed:
+    defaults.dataset: cbis-ddsm
+    training.loss_type: daf
+    model.use_density_head: true
+    defaults.require_density: true
+    cv_folds: 1
+  notes: |
+    Lambda search ranges from {0, 0.1, 0.5, 1.0}. Lambda=0 effectively
+    disables the auxiliary head (only the main density-aware focal
+    contribution flows). Backbones: ResNet-50 baseline plus the Stage-1
+    winner placeholder (mammo_clip B5).
+
+aux_weight_grid: [0.0, 0.1, 0.5, 1.0]
+
+runs:
+  - id: a3_resnet50
+    model.backbone: resnet50
+    defaults.target_size: 1024
+    notes: "ResNet-50 sweep across the lambda grid."
+
+  - id: a3_mammoclip
+    model.backbone: mammo_clip
+    model.mammo_clip_variant: b5
+    defaults.target_size: 518
+    training.batch_size: 16
+    notes: "Mammo-CLIP B5 sweep across the lambda grid."
+
+# Dispatcher expansion (per backbone row):
+#   for lam in aux_weight_grid:
+#     for seed in ablation_seeds:
+#       python finetune.py --aux_weight {lam} --seed {seed} ...

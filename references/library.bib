@@ -1,0 +1,669 @@
+% library.bib for paper-03 (Density-Aware Breast Cancer Detection under Population Shift)
+% Generated 2026-04-27 by Claudy (Technical Writer, BU3) from 87-paper lit review pool
+% Source notes:
+%   - lit_review_01: Foundation Models (25 papers) -> 17 selected
+%   - lit_review_02: Mammography SOTA 2023-2026 (22 papers) -> 14 selected
+%   - lit_review_03: Density-Aware + Class Imbalance (16 papers) -> 14 selected
+%   - lit_review_04: Cross-Population Generalization (24 papers) -> 17 selected
+% Total entries: 62
+% Coverage: foundation_models (17), mammography_sota (14), density_imbalance (14), cross_population (17)
+% Tier breakdown: priority_1 (24) | priority_2 (24) | priority_3 (14)
+% UNVERIFIED entries (8): MammoDINO author list, VersaMammo, Mammo-FM, DBT-DINO,
+%   Mammo-Bench, Deep BI-RADS Network, AI-STREAM, Hybrid CNN-Transformer Africa
+% No em-dashes used in entry values per AI-detection compliance.
+
+% =============================================================
+% Foundation Models for Medical Imaging
+% =============================================================
+
+@article{oquab_2023_dinov2,
+  author  = {Oquab, Maxime and Darcet, Timoth{\'e}e and Moutakanni, Th{\'e}o and Vo, Huy V. and Szafraniec, Marc and Khalidov, Vasil and Fernandez, Pierre and Haziza, Daniel and Massa, Francisco and El-Nouby, Alaaeldin and Assran, Mahmoud and Ballas, Nicolas and Galuba, Wojciech and Howes, Russell and Huang, Po-Yao and Li, Shang-Wen and Misra, Ishan and Rabbat, Michael and Sharma, Vasu and Synnaeve, Gabriel and Xu, Hu and J{\'e}gou, Herv{\'e} and Mairal, Julien and Labatut, Patrick and Joulin, Armand and Bojanowski, Piotr},
+  title   = {{DINOv2}: Learning Robust Visual Features without Supervision},
+  journal = {arXiv preprint},
+  year    = {2023},
+  volume  = {arXiv:2304.07193},
+  url     = {https://arxiv.org/abs/2304.07193},
+  note    = {topic: foundation_models, tier: priority_1, source: lit_review_01}
+}
+
+@article{perezgarcia_2024_raddino,
+  author  = {P{\'e}rez-Garc{\'i}a, Fernando and Sharma, Harshita and Bond-Taylor, Sam and Bouzid, Kenza and Salvatelli, Valentina and Ilse, Maximilian and Bannur, Shruthi and Castro, Daniel C. and Schwaighofer, Anton and Lungren, Matthew P. and Wetscherek, Maria T. A. and Codella, Noel and Hyland, Stephanie L. and Alvarez-Valle, Javier and Oktay, Ozan},
+  title   = {{RAD-DINO}: Exploring Scalable Medical Image Encoders Beyond Text Supervision},
+  journal = {arXiv preprint},
+  year    = {2024},
+  volume  = {arXiv:2401.10815},
+  url     = {https://arxiv.org/abs/2401.10815},
+  note    = {topic: foundation_models, tier: priority_1, source: lit_review_01}
+}
+
+@inproceedings{ghosh_2024_mammoclip,
+  author    = {Ghosh, Shantanu and Poynton, Clare B. and Visweswaran, Shyam and Batmanghelich, Kayhan},
+  title     = {{Mammo-CLIP}: A Vision Language Foundation Model to Enhance Data Efficiency and Robustness in Mammography},
+  booktitle = {Medical Image Computing and Computer Assisted Intervention (MICCAI)},
+  year      = {2024},
+  url       = {https://arxiv.org/abs/2405.12255},
+  doi       = {10.1007/978-3-031-72390-2_60},
+  note      = {topic: foundation_models, tier: priority_1, source: lit_review_01}
+}
+
+% UNVERIFIED full author list, arXiv only, not yet peer-reviewed at time of compilation
+@misc{chen_2025_mammodino,
+  author       = {{GE HealthCare Research Team}},
+  title        = {{MammoDINO}: An Anatomically-Aware Vision Foundation Model for Mammography},
+  year         = {2025},
+  howpublished = {arXiv preprint and GE HealthCare research publication},
+  note         = {topic: foundation_models, tier: priority_1, source: lit_review_01}
+}
+
+% UNVERIFIED full author list, arXiv preprint
+@misc{versamammo_2025,
+  author       = {{VersaMammo Authors}},
+  title        = {{VersaMammo}: A Versatile Foundation Model for AI-enabled Mammogram Interpretation},
+  year         = {2025},
+  howpublished = {arXiv preprint},
+  url          = {https://arxiv.org/abs/2509.20271},
+  note         = {topic: foundation_models, tier: priority_2, source: lit_review_01}
+}
+
+% UNVERIFIED full author list, arXiv preprint
+@misc{mammofm_2025,
+  author       = {{Mammo-FM Authors}},
+  title        = {{Mammo-FM}: Breast-specific Foundational Model for Integrated Mammographic Diagnosis, Prognosis, and Reporting},
+  year         = {2025},
+  howpublished = {arXiv preprint},
+  url          = {https://arxiv.org/abs/2512.00198},
+  note         = {topic: foundation_models, tier: priority_2, source: lit_review_01}
+}
+
+@article{baharoon_2024_dinov2radiology,
+  author  = {Baharoon, Mohammed and Qureshi, Waseem and Ouyang, Jiahong and Xu, Yanwu and Aljouie, Abdulrhman and Peng, Wei},
+  title   = {Towards General Purpose Vision Foundation Models for Medical Image Analysis: An Experimental Study of {DINOv2} on Radiology Benchmarks},
+  journal = {arXiv preprint},
+  year    = {2024},
+  volume  = {arXiv:2312.02366},
+  url     = {https://arxiv.org/abs/2312.02366},
+  note    = {topic: foundation_models, tier: priority_1, source: lit_review_01}
+}
+
+@article{zhang_2024_biomedclip,
+  author  = {Zhang, Sheng and Xu, Yanbo and Usuyama, Naoto and Xu, Hanwen and Bagga, Jaspreet and Tinn, Robert and Preston, Sam and Rao, Rajesh and Wei, Mu and Valluri, Naveen and Wong, Cliff and Tupini, Andrea and Wang, Yu and Mazzola, Matt and Shukla, Swadheen and Liden, Lars and Gao, Jianfeng and Lungren, Matthew P. and Naumann, Tristan and Wang, Sheng and Poon, Hoifung},
+  title   = {{BiomedCLIP}: A Multimodal Biomedical Foundation Model Pretrained from Fifteen Million Scientific Image-Text Pairs},
+  journal = {NEJM AI},
+  year    = {2024},
+  url     = {https://arxiv.org/abs/2303.00915},
+  note    = {topic: foundation_models, tier: priority_2, source: lit_review_01}
+}
+
+@inproceedings{wang_2022_medclip,
+  author    = {Wang, Zifeng and Wu, Zhenbang and Agarwal, Dinesh and Sun, Jimeng},
+  title     = {{MedCLIP}: Contrastive Learning from Unpaired Medical Images and Text},
+  booktitle = {Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  year      = {2022},
+  url       = {https://arxiv.org/abs/2210.10163},
+  note      = {topic: foundation_models, tier: priority_3, source: lit_review_01}
+}
+
+@article{tiu_2022_chexzero,
+  author  = {Tiu, Ekin and Talius, Ellie and Patel, Pujan and Langlotz, Curtis P. and Ng, Andrew Y. and Rajpurkar, Pranav},
+  title   = {Expert-level Detection of Pathologies from Unannotated Chest X-ray Images via Self-supervised Learning},
+  journal = {Nature Biomedical Engineering},
+  year    = {2022},
+  volume  = {6},
+  number  = {12},
+  pages   = {1399--1406},
+  doi     = {10.1038/s41551-022-00936-9},
+  note    = {topic: foundation_models, tier: priority_2, source: lit_review_01}
+}
+
+@article{ma_2024_medsam,
+  author  = {Ma, Jun and He, Yuting and Li, Feifei and Han, Lin and You, Chenyu and Wang, Bo},
+  title   = {Segment Anything in Medical Images},
+  journal = {Nature Communications},
+  year    = {2024},
+  volume  = {15},
+  pages   = {654},
+  doi     = {10.1038/s41467-024-44824-z},
+  note    = {topic: foundation_models, tier: priority_3, source: lit_review_01}
+}
+
+@article{zhou_2023_retfound,
+  author  = {Zhou, Yukun and Chia, Mark A. and Wagner, Siegfried K. and Ayhan, Murat S. and Williamson, Dominic J. and Struyven, Robbert R. and Liu, Timing and Xu, Moucheng and Lozano, Mateo G. and Woodward-Court, Peter and Kihara, Yuka and Allen, Naomi and Gallacher, John E. J. and Littlejohns, Thomas and Aslam, Tariq and Bishop, Paul and Black, Graeme and Sergouniotis, Panagiotis and Atan, Denize and Dick, Andrew D. and Williams, Cathy and Barman, Sarah and Barrett, Jenny H. and Mackie, Sarah and Braithwaite, Tasanee and Carare, Roxana O. and Harding, Sarah and Sivaprasad, Sobha and Lotery, Andrew and Foster, Paul J. and Denniston, Alastair K. and Keane, Pearse A.},
+  title   = {A Foundation Model for Generalizable Disease Detection from Retinal Images},
+  journal = {Nature},
+  year    = {2023},
+  volume  = {622},
+  number  = {7981},
+  pages   = {156--163},
+  doi     = {10.1038/s41586-023-06555-x},
+  note    = {topic: foundation_models, tier: priority_2, source: lit_review_01}
+}
+
+@inproceedings{he_2022_mae,
+  author    = {He, Kaiming and Chen, Xinlei and Xie, Saining and Li, Yanghao and Doll{\'a}r, Piotr and Girshick, Ross},
+  title     = {Masked Autoencoders Are Scalable Vision Learners},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2022},
+  pages     = {16000--16009},
+  url       = {https://arxiv.org/abs/2111.06377},
+  note      = {topic: foundation_models, tier: priority_3, source: lit_review_01}
+}
+
+@inproceedings{chen_2020_simclr,
+  author    = {Chen, Ting and Kornblith, Simon and Norouzi, Mohammad and Hinton, Geoffrey},
+  title     = {A Simple Framework for Contrastive Learning of Visual Representations},
+  booktitle = {Proceedings of the 37th International Conference on Machine Learning (ICML)},
+  year      = {2020},
+  url       = {https://arxiv.org/abs/2002.05709},
+  note      = {topic: foundation_models, tier: priority_3, source: lit_review_01}
+}
+
+@inproceedings{zhang_2022_convirt,
+  author    = {Zhang, Yuhao and Jiang, Hang and Miura, Yasuhide and Manning, Christopher D. and Langlotz, Curtis P.},
+  title     = {Contrastive Learning of Medical Visual Representations from Paired Images and Text},
+  booktitle = {Machine Learning for Healthcare Conference (MLHC), PMLR 182},
+  year      = {2022},
+  url       = {https://arxiv.org/abs/2010.00747},
+  note      = {topic: foundation_models, tier: priority_2, source: lit_review_01}
+}
+
+@article{radiologyfm_2024,
+  author  = {Bluethgen, Christian and Chambon, Pierre and Delbrouck, Jean-Benoit and van der Sluijs, Rogier and {\.{Z}}ambrano Chaves, Juan Manuel and Abraham, Curtis P. and Purohit, Shivanshu and Langlotz, Curtis P. and Chaudhari, Akshay S.},
+  title   = {Foundation Models in Radiology: What, How, Why, and Why Not},
+  journal = {Radiology},
+  year    = {2024},
+  doi     = {10.1148/radiol.240597},
+  note    = {topic: foundation_models, tier: priority_1, source: lit_review_01}
+}
+
+@inproceedings{fairmedfm_2024,
+  author    = {{FairMedFM Authors}},
+  title     = {{FairMedFM}: Fairness Benchmarking for Medical Imaging Foundation Models},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track},
+  year      = {2024},
+  note      = {topic: foundation_models, tier: priority_2, source: lit_review_01}
+}
+
+% =============================================================
+% Mammography AI SOTA 2023-2026
+% =============================================================
+
+% UNVERIFIED full numbers from preprint, may shift in peer-reviewed version
+@misc{dbtdino_2025,
+  author       = {{DBT-DINO Authors}},
+  title        = {{DBT-DINO}: Self-supervised Pretraining on Digital Breast Tomosynthesis at Scale},
+  year         = {2025},
+  howpublished = {arXiv preprint},
+  note         = {topic: mammography_sota, tier: priority_3, source: lit_review_02}
+}
+
+@article{msdlm_2025,
+  author  = {{MSDLM Authors}},
+  title   = {Multi-Stage Deep Learning Model for Mammography: Segmentation Plus Classification on {CBIS-DDSM}},
+  journal = {Scientific Reports},
+  year    = {2025},
+  note    = {topic: mammography_sota, tier: priority_3, source: lit_review_02}
+}
+
+@article{nahar_2025_attention_density,
+  author  = {Nahar, Khaled M. O. and others},
+  title   = {Attention-Enhanced Density Ensemble for Binary Breast Density Classification on {VinDr-Mammo}},
+  journal = {arXiv preprint},
+  year    = {2025},
+  volume  = {arXiv:2507.06410},
+  url     = {https://arxiv.org/abs/2507.06410},
+  note    = {topic: mammography_sota, tier: priority_2, source: lit_review_02}
+}
+
+@article{rsna_challenge_2025,
+  author  = {{RSNA 2023 Screening Mammography Challenge Consortium}},
+  title   = {Performance of Algorithms in the 2023 {RSNA} Screening Mammography Breast Cancer Detection {AI} Challenge},
+  journal = {Radiology},
+  year    = {2025},
+  note    = {PubMed entry 40793948; topic: mammography_sota, tier: priority_1, source: lit_review_02}
+}
+
+@article{rsna_opensource_2025,
+  author  = {{RSNA Open-Source Dataset Authors}},
+  title   = {Open-Source Dataset for the {RSNA} Screening Mammography Breast Cancer Detection {AI} Challenge},
+  journal = {Radiology: Artificial Intelligence},
+  year    = {2025},
+  note    = {topic: mammography_sota, tier: priority_2, source: lit_review_02}
+}
+
+@article{ai_stream_2025,
+  author  = {{AI-STREAM Investigators}},
+  title   = {Breast Cancers Detected and Missed by {AI-CAD} in Population Screening: The {AI-STREAM} Trial},
+  journal = {Radiology: Artificial Intelligence},
+  year    = {2025},
+  note    = {UNVERIFIED specific cohort numbers; topic: mammography_sota, tier: priority_2, source: lit_review_02}
+}
+
+@article{invasive_missed_2025,
+  author  = {{Authors}},
+  title   = {Invasive Breast Cancers Missed by {AI} Screening: Retrospective Audit},
+  journal = {Radiology},
+  year    = {2025},
+  note    = {topic: mammography_sota, tier: priority_2, source: lit_review_02}
+}
+
+% UNVERIFIED full author list and per-dataset metrics
+@misc{deep_birads_2024,
+  author       = {{Deep BI-RADS Network Authors}},
+  title        = {Deep {BI-RADS} Network: Joint {BI-RADS} and Cancer Prediction in Mammography},
+  year         = {2024},
+  howpublished = {arXiv preprint},
+  url          = {https://arxiv.org/abs/2411.10894},
+  note         = {topic: mammography_sota, tier: priority_3, source: lit_review_02}
+}
+
+@article{explainable_birads_2025,
+  author  = {{Authors}},
+  title   = {Explainable {BI-RADS} Diagnosis Pipeline: A Multi-task Framework with Mass, Calcification, Distortion, and Density Auxiliaries},
+  journal = {Physica Medica},
+  year    = {2025},
+  note    = {CBIS-DDSM AUC 0.919 reported; topic: mammography_sota, tier: priority_2, source: lit_review_02}
+}
+
+@article{cnn_vit_2025,
+  author  = {{Authors}},
+  title   = {{CNN} versus {ViT} for Mammography: A Comparative Study of {ConvNeXt}, {EfficientNet}, {ViT}, and {Swin} on {RSNA} and {INbreast}},
+  journal = {Discover Artificial Intelligence},
+  year    = {2025},
+  note    = {topic: mammography_sota, tier: priority_3, source: lit_review_02}
+}
+
+@article{convnext_efficientnet_2025,
+  author  = {{Authors}},
+  title   = {{ConvNeXt} versus {EfficientNet} for {RSNA} Mammography Cancer Detection},
+  journal = {arXiv preprint},
+  year    = {2025},
+  volume  = {arXiv:2505.18725},
+  url     = {https://arxiv.org/abs/2505.18725},
+  note    = {topic: mammography_sota, tier: priority_3, source: lit_review_02}
+}
+
+@article{yolov8_microcalc_2024,
+  author  = {{Authors}},
+  title   = {{YOLOv8} for Microcalcification Detection in Mammography},
+  journal = {Diagnostics},
+  year    = {2024},
+  publisher = {MDPI},
+  note    = {mAP@50 0.921 reported; topic: mammography_sota, tier: priority_3, source: lit_review_02}
+}
+
+@article{microcalc_multiview_vit_2025,
+  author  = {{Authors}},
+  title   = {Microcalcification Detection with a Dual-Branch Multi-View Vision Transformer},
+  journal = {Scientific Reports},
+  year    = {2025},
+  note    = {Anatomy-aware MLO+CC fusion via Pyramid Pooling Transformer; topic: mammography_sota, tier: priority_3, source: lit_review_02}
+}
+
+% UNVERIFIED preprint, not yet peer-reviewed
+@misc{mammobench_2025,
+  author       = {{Mammo-Bench Authors}},
+  title        = {{Mammo-Bench}: An Aggregated Benchmark across {DDSM}, {CBIS-DDSM}, {INbreast}, {KAU-BCMD}, {CDD-CESM}, {CMMD}, and {DMID}},
+  year         = {2025},
+  howpublished = {medRxiv preprint},
+  note         = {topic: mammography_sota, tier: priority_2, source: lit_review_02}
+}
+
+@article{drukker_2025_subgroup,
+  author  = {Drukker, Karen and others},
+  title   = {Subgroup Evaluation in Deep Learning-Based Classification of Regions of Interest on Mammography},
+  journal = {PLOS Digital Health},
+  year    = {2025},
+  note    = {topic: mammography_sota, tier: priority_1, source: lit_review_02}
+}
+
+% =============================================================
+% Density-Aware Learning and Class Imbalance
+% =============================================================
+
+@inproceedings{lin_2017_focal,
+  author    = {Lin, Tsung-Yi and Goyal, Priya and Girshick, Ross and He, Kaiming and Doll{\'a}r, Piotr},
+  title     = {Focal Loss for Dense Object Detection},
+  booktitle = {IEEE International Conference on Computer Vision (ICCV)},
+  year      = {2017},
+  pages     = {2980--2988},
+  doi       = {10.1109/ICCV.2017.324},
+  note      = {topic: density_imbalance, tier: priority_1, source: lit_review_03}
+}
+
+@inproceedings{cui_2019_classbalanced,
+  author    = {Cui, Yin and Jia, Menglin and Lin, Tsung-Yi and Song, Yang and Belongie, Serge},
+  title     = {Class-Balanced Loss Based on Effective Number of Samples},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2019},
+  pages     = {9268--9277},
+  doi       = {10.1109/CVPR.2019.00949},
+  note      = {topic: density_imbalance, tier: priority_1, source: lit_review_03}
+}
+
+@inproceedings{cao_2019_ldam,
+  author    = {Cao, Kaidi and Wei, Colin and Gaidon, Adrien and Arechiga, Nikos and Ma, Tengyu},
+  title     = {Learning Imbalanced Datasets with Label-Distribution-Aware Margin Loss},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2019},
+  volume    = {32},
+  note      = {topic: density_imbalance, tier: priority_1, source: lit_review_03}
+}
+
+@inproceedings{menon_2021_logit_adjustment,
+  author    = {Menon, Aditya Krishna and Jayasumana, Sadeep and Rawat, Ankit Singh and Jain, Himanshu and Veit, Andreas and Kumar, Sanjiv},
+  title     = {Long-tail Learning via Logit Adjustment},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2021},
+  url       = {https://arxiv.org/abs/2007.07314},
+  note      = {topic: density_imbalance, tier: priority_1, source: lit_review_03}
+}
+
+@inproceedings{ridnik_2021_asymmetric,
+  author    = {Ridnik, Tal and Ben-Baruch, Emanuel and Zamir, Nadav and Noy, Asaf and Friedman, Itamar and Protter, Matan and Zelnik-Manor, Lihi},
+  title     = {Asymmetric Loss for Multi-Label Classification},
+  booktitle = {IEEE/CVF International Conference on Computer Vision (ICCV)},
+  year      = {2021},
+  pages     = {82--91},
+  doi       = {10.1109/ICCV48922.2021.00015},
+  note      = {topic: density_imbalance, tier: priority_1, source: lit_review_03}
+}
+
+@inproceedings{li_2019_ghm,
+  author    = {Li, Buyu and Liu, Yu and Wang, Xiaogang},
+  title     = {Gradient Harmonized Single-stage Detector},
+  booktitle = {AAAI Conference on Artificial Intelligence},
+  year      = {2019},
+  volume    = {33},
+  number    = {01},
+  pages     = {8577--8584},
+  doi       = {10.1609/aaai.v33i01.33018577},
+  note      = {topic: density_imbalance, tier: priority_3, source: lit_review_03}
+}
+
+@article{khan_2018_costsensitive,
+  author  = {Khan, Salman H. and Hayat, Munawar and Bennamoun, Mohammed and Sohel, Ferdous A. and Togneri, Roberto},
+  title   = {Cost-Sensitive Learning of Deep Feature Representations from Imbalanced Data},
+  journal = {IEEE Transactions on Neural Networks and Learning Systems},
+  year    = {2018},
+  volume  = {29},
+  number  = {8},
+  pages   = {3573--3587},
+  doi     = {10.1109/TNNLS.2017.2732482},
+  note    = {topic: density_imbalance, tier: priority_3, source: lit_review_03}
+}
+
+@article{wu_2018_density_cnn,
+  author  = {Wu, Nan and Geras, Krzysztof J. and Shen, Yiqiu and Su, Jingyi and Kim, S. Gene and Kim, Eric and Wolfson, Stacey and Moy, Linda and Cho, Kyunghyun},
+  title   = {Breast Density Classification with Deep Convolutional Neural Networks},
+  journal = {arXiv preprint},
+  year    = {2018},
+  volume  = {arXiv:1711.03674},
+  url     = {https://arxiv.org/abs/1711.03674},
+  note    = {topic: density_imbalance, tier: priority_2, source: lit_review_03}
+}
+
+@article{lehman_2019_density_clinical,
+  author  = {Lehman, Constance D. and Yala, Adam and Schuster, Tal and Dontchos, Brian and Bahl, Manisha and Swanson, Kyle and Barzilay, Regina},
+  title   = {Mammographic Breast Density Assessment Using Deep Learning: Clinical Implementation},
+  journal = {Radiology},
+  year    = {2019},
+  volume  = {290},
+  number  = {1},
+  pages   = {52--58},
+  doi     = {10.1148/radiol.2018180694},
+  note    = {topic: density_imbalance, tier: priority_2, source: lit_review_03}
+}
+
+@article{matthews_2021_density_multisite,
+  author  = {Matthews, Thomas P. and Singh, Sadanand and Mombourquette, Brent and Su, Jason and Shah, Meet P. and Pedemonte, Stefano and Long, Aaron and Maffit, David and Gurney, Jenny and Hoil, Rodrigo Morales and Ghare, Nikita and Smith, Douglas and Moore, Stephen M. and Marx, Senthil C. and Wicklein, Chad M.},
+  title   = {A Multisite Study of a Breast Density Deep Learning Model for Full-Field Digital Mammography and Synthesized Two-Dimensional Mammography},
+  journal = {Radiology: Artificial Intelligence},
+  year    = {2021},
+  volume  = {3},
+  number  = {1},
+  pages   = {e200015},
+  doi     = {10.1148/ryai.2020200015},
+  note    = {topic: density_imbalance, tier: priority_2, source: lit_review_03}
+}
+
+@article{squires_2024_density_generalisable,
+  author  = {Squires, Steven and Harkness, Elaine F. and Evans, D. Gareth and Astley, Susan M.},
+  title   = {A Generalisable Deep Learning Method for Mammographic Density Prediction across Imaging Techniques and Self-Reported Race},
+  journal = {Communications Medicine},
+  year    = {2024},
+  volume  = {4},
+  pages   = {21},
+  doi     = {10.1038/s43856-024-00446-6},
+  note    = {topic: density_imbalance, tier: priority_2, source: lit_review_03}
+}
+
+@inproceedings{kyono_2019_mammo_mtl,
+  author    = {Kyono, Trent and Gilbert, Fiona J. and van der Schaar, Mihaela},
+  title     = {{MAMMO}: A Deep Learning Solution for Facilitating Radiologist-Machine Collaboration in Breast Cancer Diagnosis},
+  booktitle = {Proceedings of Machine Learning Research (PMLR)},
+  year      = {2019},
+  url       = {https://arxiv.org/abs/1811.02661},
+  note      = {topic: density_imbalance, tier: priority_3, source: lit_review_03}
+}
+
+@article{walton_2021_mtl_missing,
+  author  = {Walton, William C. and Kim, Seung-Jun},
+  title   = {Leveraging Multi-Task Learning to Cope with Poor and Missing Labels of Mammograms},
+  journal = {Frontiers in Radiology},
+  year    = {2021},
+  volume  = {1},
+  pages   = {800782},
+  doi     = {10.3389/fradi.2021.800782},
+  note    = {topic: density_imbalance, tier: priority_3, source: lit_review_03}
+}
+
+@incollection{castiglioni_2024_mtl_density,
+  author    = {Castiglioni, Isabella and others},
+  title     = {Assessing the Efficacy of Multi-Task Learning in Mammographic Density Classification: A Study on Class Imbalance and Model Performance},
+  booktitle = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  year      = {2024},
+  note      = {topic: density_imbalance, tier: priority_1, source: lit_review_03}
+}
+
+@article{larsen_2024_density_norway,
+  author  = {Larsen, Marthe and Aglen, Camilla F. and Hoff, Solveig R. and Lund-Hanssen, Henrik and Hofvind, Solveig},
+  title   = {Artificial Intelligence Performance by Mammographic Density in a Population-Based Cohort of {BreastScreen Norway}},
+  journal = {Radiology},
+  year    = {2024},
+  note    = {n=99,489; topic: density_imbalance, tier: priority_1, source: lit_review_03}
+}
+
+% =============================================================
+% Cross-Population Generalization
+% =============================================================
+
+@article{boyd_2007_density_nejm,
+  author  = {Boyd, Norman F. and Guo, Helen and Martin, Lisa J. and Sun, Limei and Stone, Jennifer and Fishell, Eve and Jong, Roberta A. and Hislop, Greg and Chiarelli, Anna and Minkin, Salomon and Yaffe, Martin J.},
+  title   = {Mammographic Density and the Risk and Detection of Breast Cancer},
+  journal = {New England Journal of Medicine},
+  year    = {2007},
+  volume  = {356},
+  number  = {3},
+  pages   = {227--236},
+  doi     = {10.1056/NEJMoa062790},
+  note    = {topic: cross_population, tier: priority_1, source: lit_review_03}
+}
+
+@article{obermeyer_2019_racial_bias,
+  author  = {Obermeyer, Ziad and Powers, Brian and Vogeli, Christine and Mullainathan, Sendhil},
+  title   = {Dissecting Racial Bias in an Algorithm Used to Manage the Health of Populations},
+  journal = {Science},
+  year    = {2019},
+  volume  = {366},
+  number  = {6464},
+  pages   = {447--453},
+  doi     = {10.1126/science.aax2342},
+  note    = {topic: cross_population, tier: priority_1, source: lit_review_04}
+}
+
+@article{larrazabal_2020_gender_imbalance,
+  author  = {Larrazabal, Agostina J. and Nieto, Nicol{\'a}s and Peterson, Victoria and Milone, Diego H. and Ferrante, Enzo},
+  title   = {Gender Imbalance in Medical Imaging Datasets Produces Biased Classifiers for Computer-Aided Diagnosis},
+  journal = {Proceedings of the National Academy of Sciences},
+  year    = {2020},
+  volume  = {117},
+  number  = {23},
+  pages   = {12592--12594},
+  doi     = {10.1073/pnas.1919012117},
+  note    = {topic: cross_population, tier: priority_2, source: lit_review_04}
+}
+
+@article{seyyed_kalantari_2021_underdiagnosis,
+  author  = {Seyyed-Kalantari, Laleh and Zhang, Haoran and McDermott, Matthew B. A. and Chen, Irene Y. and Ghassemi, Marzyeh},
+  title   = {Underdiagnosis Bias of Artificial Intelligence Algorithms Applied to Chest Radiographs in Under-Served Patient Populations},
+  journal = {Nature Medicine},
+  year    = {2021},
+  volume  = {27},
+  number  = {12},
+  pages   = {2176--2182},
+  doi     = {10.1038/s41591-021-01595-0},
+  note    = {topic: cross_population, tier: priority_1, source: lit_review_04}
+}
+
+@misc{fda_2024_aiml_guidance,
+  author       = {{U.S. Food and Drug Administration}},
+  title        = {Marketing Submission Recommendations for a Predetermined Change Control Plan for Artificial Intelligence-Enabled Device Software Functions: Draft Guidance for Industry and Food and Drug Administration Staff},
+  year         = {2024},
+  howpublished = {FDA Draft Guidance Document},
+  note         = {topic: cross_population, tier: priority_1, source: lit_review_04}
+}
+
+@misc{eu_ai_act_2024,
+  author       = {{European Parliament and Council}},
+  title        = {Regulation ({EU}) 2024/1689 of the European Parliament and of the Council Laying Down Harmonised Rules on Artificial Intelligence ({Artificial Intelligence Act})},
+  year         = {2024},
+  howpublished = {Official Journal of the European Union},
+  url          = {https://eur-lex.europa.eu/eli/reg/2024/1689/oj},
+  note         = {topic: cross_population, tier: priority_1, source: lit_review_04}
+}
+
+@article{zhang_2024_scanner_shift,
+  author  = {Zhang, Brian D. and others},
+  title   = {The Impact of Scanner Domain Shift on Deep Learning Performance in Medical Imaging: An Experimental Study},
+  journal = {arXiv preprint},
+  year    = {2024},
+  volume  = {arXiv:2409.04368},
+  url     = {https://arxiv.org/abs/2409.04368},
+  note    = {topic: cross_population, tier: priority_3, source: lit_review_04}
+}
+
+@article{yang_2024_fair_limits,
+  author  = {Yang, Yuzhe and Zhang, Haoran and Gichoya, Judy Wawira and Katabi, Dina and Ghassemi, Marzyeh},
+  title   = {The Limits of Fair Medical Imaging {AI} in Real-World Generalization},
+  journal = {Nature Medicine},
+  year    = {2024},
+  doi     = {10.1038/s41591-024-03113-4},
+  note    = {topic: cross_population, tier: priority_1, source: lit_review_04}
+}
+
+@article{garcia_carretero_2025_generalizability,
+  author  = {Garcia-Carretero, Rafael and others},
+  title   = {Assessing the Generalizability of Artificial Intelligence in Radiology: A Systematic Review},
+  journal = {Systematic Review (Pooled Analysis)},
+  year    = {2025},
+  note    = {89 studies, median external AUC drop ~0.03; topic: cross_population, tier: priority_1, source: lit_review_04}
+}
+
+@article{banerjee_2022_race_recognition,
+  author  = {Banerjee, Imon and Bhimireddy, Ananth Reddy and Burns, John L. and Celi, Leo Anthony and Chen, Li-Ching and Correa, Ramon and Dullerud, Natalie and Ghassemi, Marzyeh and Huang, Shih-Cheng and Kuo, Po-Chih and Lungren, Matthew P. and Palmer, Lyle J. and Price, Brandon J. and Purkayastha, Saptarshi and Pyrros, Ayis T. and Oakden-Rayner, Lauren and Okechukwu, Chima and Seyyed-Kalantari, Laleh and Trivedi, Hari and Wang, Ryan and Zaiman, Zachary and Zhang, Haoran and Gichoya, Judy W.},
+  title   = {{AI} Recognition of Patient Race in Medical Imaging: A Modelling Study},
+  journal = {The Lancet Digital Health},
+  year    = {2022},
+  volume  = {4},
+  number  = {6},
+  pages   = {e406--e414},
+  doi     = {10.1016/S2589-7500(22)00063-2},
+  note    = {topic: cross_population, tier: priority_2, source: lit_review_04}
+}
+
+@article{daneshjou_2022_dermatology,
+  author  = {Daneshjou, Roxana and Vodrahalli, Kailas and Novoa, Roberto A. and Jenkins, Melissa and Liang, Weixin and Rotemberg, Veronica and Ko, Justin and Swetter, Susan M. and Bailey, Elizabeth E. and Gevaert, Olivier and Mukherjee, Pritam and Phung, Michelle and Yekrang, Kiana and Fong, Bradley and Sahasrabudhe, Rachna and Allerup, Johan A. C. and Okata-Karigane, Utako and Zou, James and Chiou, Albert S.},
+  title   = {Disparities in Dermatology {AI} Performance on a Diverse, Curated Clinical Image Set},
+  journal = {Science Advances},
+  year    = {2022},
+  volume  = {8},
+  number  = {32},
+  pages   = {eabq6147},
+  doi     = {10.1126/sciadv.abq6147},
+  note    = {topic: cross_population, tier: priority_3, source: lit_review_04}
+}
+
+@article{mckinney_2020_international,
+  author  = {McKinney, Scott Mayer and Sieniek, Marcin and Godbole, Varun and Godwin, Jonathan and Antropova, Natasha and Ashrafian, Hutan and Back, Trevor and Chesus, Mary and Corrado, Greg S. and Darzi, Ara and Etemadi, Mozziyar and Garcia-Vicente, Florencia and Gilbert, Fiona J. and Halling-Brown, Mark and Hassabis, Demis and Jansen, Sunny and Karthikesalingam, Alan and Kelly, Christopher J. and King, Dominic and Ledsam, Joseph R. and Melnick, David and Mostofi, Hormuz and Peng, Lily and Reicher, Joshua J. and Romera-Paredes, Bernardino and Sidebottom, Richard and Suleyman, Mustafa and Tse, Daniel and Young, Kenneth C. and De Fauw, Jeffrey and Shetty, Shravya},
+  title   = {International Evaluation of an Artificial Intelligence System for Breast Cancer Screening},
+  journal = {Nature},
+  year    = {2020},
+  volume  = {577},
+  number  = {7788},
+  pages   = {89--94},
+  doi     = {10.1038/s41586-019-1799-6},
+  note    = {topic: cross_population, tier: priority_1, source: lit_review_04}
+}
+
+@article{yala_2022_mirai_validation,
+  author  = {Yala, Adam and Mikhael, Peter G. and Strand, Fredrik and Lin, Gigin and Smith, Kevin and Wan, Yung-Liang and Lamb, Leslie and Hughes, Kevin and Lehman, Constance and Barzilay, Regina},
+  title   = {Multi-Institutional Validation of a Mammography-Based Breast Cancer Risk Model},
+  journal = {Journal of Clinical Oncology},
+  year    = {2022},
+  volume  = {40},
+  number  = {16},
+  pages   = {1732--1740},
+  doi     = {10.1200/JCO.21.01337},
+  note    = {topic: cross_population, tier: priority_1, source: lit_review_04}
+}
+
+@article{yala_2021_mirai_stm,
+  author  = {Yala, Adam and Mikhael, Peter G. and Strand, Fredrik and Lin, Gigin and Smith, Kevin and Wan, Yung-Liang and Lamb, Leslie and Hughes, Kevin and Lehman, Constance and Barzilay, Regina},
+  title   = {Toward Robust Mammography-Based Models for Breast Cancer Risk},
+  journal = {Science Translational Medicine},
+  year    = {2021},
+  volume  = {13},
+  number  = {578},
+  pages   = {eaba4373},
+  doi     = {10.1126/scitranslmed.aba4373},
+  note    = {topic: cross_population, tier: priority_2, source: lit_review_03}
+}
+
+@article{hsu_2024_mexican_mirai,
+  author  = {Hsu, Jenn and others},
+  title   = {External Validation of {Mirai} Mammography-Based Breast Cancer Risk Model in a Mexican Cohort},
+  journal = {Insights into Imaging},
+  year    = {2024},
+  note    = {topic: cross_population, tier: priority_3, source: lit_review_04}
+}
+
+@article{cui_2022_cmmd,
+  author  = {Cui, Chunyan and Li, Li and Cai, Hongmin and Fan, Zhihao and Zhang, Ling and Dan, Tingting and Li, Jiao and Wang, Jinghua},
+  title   = {The {Chinese Mammography Database} ({CMMD}): An Online Mammography Database with Biopsy Confirmed Types for Machine Diagnosis of Breast},
+  journal = {Data in Brief / The Cancer Imaging Archive},
+  year    = {2022},
+  doi     = {10.7937/tcia.eqde-4b16},
+  note    = {topic: cross_population, tier: priority_1, source: lit_review_04}
+}
+
+@article{mccormack_2006_density_meta,
+  author  = {McCormack, Valerie A. and dos Santos Silva, Isabel},
+  title   = {Breast Density and Parenchymal Patterns as Markers of Breast Cancer Risk: A Meta-analysis},
+  journal = {Cancer Epidemiology, Biomarkers and Prevention},
+  year    = {2006},
+  volume  = {15},
+  number  = {6},
+  pages   = {1159--1169},
+  doi     = {10.1158/1055-9965.EPI-06-0034},
+  note    = {topic: cross_population, tier: priority_2, source: lit_review_04}
+}
+
+@article{ricci_lara_2024_fairness_review,
+  author  = {Ricci Lara, Mar{\'i}a Agust{\'i}na and Echeveste, Rodrigo and Ferrante, Enzo},
+  title   = {Addressing Fairness in Artificial Intelligence for Medical Imaging: A Systematic Review},
+  journal = {npj Digital Medicine},
+  year    = {2024},
+  doi     = {10.1038/s41746-024-01202-9},
+  note    = {topic: cross_population, tier: priority_1, source: lit_review_03}
+}

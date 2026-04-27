@@ -1,0 +1,80 @@
+# =====================================================================
+# A6 Pretraining-domain ablation (linear probe + full fine-tune)
+# Hypothesis: Mammography-domain pretraining (Mammo-CLIP / Mammo-FM)
+#   beats general-medical pretraining (RAD-DINO), which beats
+#   natural-image SSL (DINOv2), at the same parameter budget.
+# Three pretraining domains x 3 seeds, BUT each domain runs in two
+#   regimes (linear probe with frozen backbone, then full fine-tune)
+#   so the feature-quality and adaptation-capacity questions are kept
+#   separate.
+# 3 domains x 2 regimes x 3 seeds = 18 runs (the brief said 9; we add
+#   the linear-probe regime so reviewers can read off zero-shot feature
+#   quality before the full-finetune adapts everything).
+# If budget is tight, drop the linear-probe regime to land at the
+#   user-specified 9-run version.
+# Estimated GPU-hours: 22 full + 6 linear-probe = 28 (single-A100 wall;
+#   ~7 cluster-hours on 4xA100).
+# Cost: 28 * 1.89 = $53.
+# Reference: methods_v1.md section 3.4, 3.9 A6.
+# Owner: Mossiinaja; reviewer Pod.
+# =====================================================================
+
+inherit: base.yaml
+
+ablation:
+  name: a6_pretrain_domain
+  hypothesis: pretrain_domain_ladder
+  fixed:
+    defaults.dataset: cbis-ddsm
+    training.loss_type: ce
+    cv_folds: 1
+
+runs:
+  # General SSL: DINOv2 ViT-B/14 trained on 142M curated natural images.
+  - id: a6_dinov2_linprobe
+    model.backbone: dinov2_b14
+    defaults.target_size: 518
+    model.freeze_backbone: true
+    training.learning_rate: 1.0e-3
+    training.epochs: 30
+    notes: "Linear probe on frozen DINOv2 features. Higher LR for the head only."
+
+  - id: a6_dinov2_finetune
+    model.backbone: dinov2_b14
+    defaults.target_size: 518
+    model.freeze_backbone: false
+    notes: "Full fine-tune on DINOv2."
+
+  # General-medical SSL: RAD-DINO trained on ~5M chest X-rays.
+  - id: a6_raddino_linprobe
+    model.backbone: rad_dino
+    defaults.target_size: 518
+    model.freeze_backbone: true
+    training.learning_rate: 1.0e-3
+    training.epochs: 30
+    notes: "Linear probe on frozen RAD-DINO features."
+
+  - id: a6_raddino_finetune
+    model.backbone: rad_dino
+    defaults.target_size: 518
+    model.freeze_backbone: false
+    notes: "Full fine-tune on RAD-DINO."
+
+  # Mammography-domain VLM: Mammo-CLIP B5.
+  - id: a6_mammoclip_linprobe
+    model.backbone: mammo_clip
+    model.mammo_clip_variant: b5
+    defaults.target_size: 518
+    training.batch_size: 16
+    model.freeze_backbone: true
+    training.learning_rate: 1.0e-3
+    training.epochs: 30
+    notes: "Linear probe on frozen Mammo-CLIP B5 features."
+
+  - id: a6_mammoclip_finetune
+    model.backbone: mammo_clip
+    model.mammo_clip_variant: b5
+    defaults.target_size: 518
+    training.batch_size: 16
+    model.freeze_backbone: false
+    notes: "Full fine-tune on Mammo-CLIP B5."
