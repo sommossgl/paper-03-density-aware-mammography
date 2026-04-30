@@ -656,11 +656,45 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--fold", type=int, default=0,
                    help="Fold index for record-keeping (no logic gating)")
     p.add_argument("--early_stop_patience", type=int, default=8)
+    p.add_argument(
+        "--augment",
+        choices=["none", "light", "strong"],
+        default="none",
+        help="Training-time augmentation pipeline. 'light' = HFlip + small rotation "
+        "+ brightness/contrast jitter (mammography-safe). 'strong' adds affine + erasing. "
+        "Validation never augments.",
+    )
     p.add_argument("--output_dir", type=str, default="runs/exp_default")
     p.add_argument("--log_every", type=int, default=10)
     p.add_argument("--smoke_test", action="store_true",
                    help="Run end-to-end with 50 synthetic samples, no real data needed")
     return p.parse_args()
+
+
+def _build_train_augment(name: str):
+    """Build a tensor-in tensor-out augmentation pipeline.
+
+    Mammography-safe choices: horizontal flip (breast laterality is symmetric
+    by view), small rotation, brightness/contrast jitter (simulates exposure
+    variation). 'strong' adds an affine translate + random erasing.
+    """
+    if name == "none":
+        return None
+    from torchvision.transforms import v2 as T
+
+    light_ops = [
+        T.RandomHorizontalFlip(p=0.5),
+        T.RandomRotation(degrees=5),
+        T.ColorJitter(brightness=0.1, contrast=0.1),
+    ]
+    if name == "light":
+        return T.Compose(light_ops)
+    return T.Compose(
+        light_ops + [
+            T.RandomAffine(degrees=0, translate=(0.05, 0.05)),
+            T.RandomErasing(p=0.25, scale=(0.02, 0.1)),
+        ]
+    )
 
 
 def build_dataloaders(args, recommended_size: int) -> tuple:
@@ -672,12 +706,16 @@ def build_dataloaders(args, recommended_size: int) -> tuple:
         if args.manifest is None or args.val_manifest is None:
             raise ValueError("--manifest and --val_manifest required outside --smoke_test")
         target_size = args.target_size if args.target_size > 0 else recommended_size
+        train_transform = _build_train_augment(args.augment)
+        if train_transform is not None:
+            print(f"[finetune] augmentation: {args.augment}")
         train_ds = MammographyDataset(
             manifest=args.manifest,
             image_dir=args.image_dir,
             target_size=target_size,
             mode=args.mode,
             clahe=args.clahe,
+            transform=train_transform,
             dataset=args.dataset,
             require_density=args.require_density,
         )
@@ -687,6 +725,7 @@ def build_dataloaders(args, recommended_size: int) -> tuple:
             target_size=target_size,
             mode=args.mode,
             clahe=args.clahe,
+            transform=None,
             dataset=args.dataset,
             require_density=False,
         )
