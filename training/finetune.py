@@ -243,7 +243,6 @@ def _mammo_fm_backbone(
         in_chans=in_chans,
         strict=False,
         pretrained_init=False,
-        verbose=True,
     )
     print(
         f"[finetune] mammo_fm variant={variant} feature_dim={encoder.feature_dim} "
