@@ -42,7 +42,7 @@ from torch.utils.data import DataLoader
 
 sys.path.insert(0, str(Path(__file__).parent))
 from datasets import MammographyDataset, collate_mammography  # noqa: E402
-from finetune import build_backbone, build_classifier, get_device, BACKBONE_CHOICES  # noqa: E402
+from finetune import build_backbone, MammographyClassifier, get_device  # noqa: E402
 from stats_utils import (  # noqa: E402
     bca_bootstrap,
     brier_score_ci,
@@ -63,7 +63,7 @@ def load_checkpoint(
     checkpoint_path = Path(checkpoint_path)
     blob = torch.load(str(checkpoint_path), map_location=device, weights_only=False)
     config = blob.get("config", {})
-    state_dict = blob["model_state_dict"]
+    state_dict = blob["model_state"]
 
     backbone_name = config.get("backbone", "resnet50")
     use_density_head = config.get("use_density_head", False)
@@ -77,23 +77,14 @@ def load_checkpoint(
         mammo_fm_checkpoint=config.get("mammo_fm_checkpoint"),
         mammo_fm_in_chans=config.get("mammo_fm_in_chans", 3),
     )
-    classifier = build_classifier(
+    model = MammographyClassifier(
+        backbone=backbone_out.model,
         feature_dim=backbone_out.feature_dim,
-        n_classes=2,
+        num_classes=2,
         use_density_head=use_density_head,
+        freeze_backbone=False,
+        dropout=0.1,
     )
-
-    class FullModel(nn.Module):
-        def __init__(self, backbone, classifier):
-            super().__init__()
-            self.backbone = backbone
-            self.classifier = classifier
-
-        def forward(self, x, return_density=False):
-            feat = self.backbone(x)
-            return self.classifier(feat, return_density=return_density)
-
-    model = FullModel(backbone_out.model, classifier)
     model.load_state_dict(state_dict)
     model.to(device)
     model.eval()
@@ -118,10 +109,9 @@ def run_inference(
     model.eval()
     for batch in loader:
         images = batch["image"].to(device, non_blocking=True)
-        out = model(images, return_density=False)
-        if isinstance(out, tuple):
-            out = out[0]
-        prob = F.softmax(out, dim=-1)[:, 1].cpu().numpy()
+        out = model(images)
+        logits = out["logits"] if isinstance(out, dict) else out
+        prob = F.softmax(logits, dim=-1)[:, 1].cpu().numpy()
         y_score.extend(prob.tolist())
         y_true.extend(batch["label"].cpu().numpy().tolist())
         densities.extend(batch["density"].cpu().numpy().tolist())
@@ -282,7 +272,7 @@ def main(argv: Optional[list[str]] = None) -> None:
     # Build dataset
     df = pd.read_csv(args.manifest)
     ds = MammographyDataset(
-        df=df,
+        manifest=df,
         image_dir=Path(args.image_dir),
         dataset=args.dataset,
         mode=args.mode,

@@ -77,3 +77,9 @@ ENV/
 # ---- Specific files to never commit --------------------------
 # Email contents may contain personal info, but our templates are
 # generic; we keep correspondence/ tracked for reproducibility.
+
+# ---- Internal session / progress notes (not for public repo) ----
+.claude/
+SESSION_MEMORY_*.md
+RESULTS_REPORT_*.md
+
