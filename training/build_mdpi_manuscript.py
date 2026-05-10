@@ -26,16 +26,14 @@ TITLE = ("Mammography Foundation Models Do Not Generalize Across Populations: "
          "A Controlled Four-Country Benchmark of Five Backbones with Statistical "
          "Significance Testing and Density-Aware Loss Ablation")
 
-AUTHORS = ("Somprasonk Gabbualoy 1, Pattarapong Phasukit 1,* "
-           "and Supan Tungjitkusolmun 2")
+AUTHORS = ("Somprasonk Gabbualoy 1, Pattarapong Phasukkit 1,* "
+           "and Supan Tungjitkusolmun 1,*")
 
 AFFILIATIONS = [
     "1\tSchool of Engineering, King Mongkut's Institute of Technology Ladkrabang, "
     "Bangkok 10520, Thailand; 64601144@kmitl.ac.th (S.G.)",
-    "2\tDepartment of Biomedical Engineering, School of Engineering, "
-    "King Mongkut's Institute of Technology Ladkrabang, Bangkok 10520, Thailand; "
-    "supan.tu@kmitl.ac.th (S.T.)",
-    "*\tCorrespondence: pattarapong.ph@kmitl.ac.th; Tel.: +66-86045-5445",
+    "*\tCorrespondence: pattarapong.ph@kmitl.ac.th (P.P.) and supan.tu@kmitl.ac.th "
+    "(S.T.); Tel.: +66-86045-5445",
 ]
 
 ABSTRACT_PARTS = [
@@ -326,11 +324,11 @@ REFERENCES = [
 ]
 
 BACK_MATTER = {
-    "Author Contributions": "Conceptualization, S.G., P.P. and S.T.; methodology, S.G. and P.P.; software, S.G.; validation, S.G., P.P. and S.T.; formal analysis, S.G.; investigation, S.G.; resources, P.P. and S.T.; data curation, S.G.; writing, original draft preparation, S.G.; writing, review and editing, P.P. and S.T.; visualization, S.G.; supervision, P.P. and S.T.; project administration, P.P.; funding acquisition, [TO BE FILLED]. All authors have read and agreed to the published version of the manuscript.",
-    "Funding": "[TO BE FILLED, funding source / grant number]",
+    "Author Contributions": "Conceptualization, S.G., P.P. and S.T.; methodology, S.G. and P.P.; software, S.G.; validation, S.G., P.P. and S.T.; formal analysis, S.G.; investigation, S.G.; resources, P.P. and S.T.; data curation, S.G.; writing, original draft preparation, S.G.; writing, review and editing, P.P. and S.T.; visualization, S.G.; supervision, P.P. and S.T.; project administration, P.P.; funding acquisition, S.T. All authors have read and agreed to the published version of the manuscript.",
+    "Funding": "This research was financially supported by King Mongkut’s Institute of Technology Ladkrabang under Research Grant No. 2564-02-01-060.",
     "Institutional Review Board Statement": "Not applicable. All datasets used in this study (CBIS-DDSM, CMMD, DMID, MIAS) are publicly available, fully de-identified, and have been previously approved for research use by their respective custodian institutions.",
     "Informed Consent Statement": "Not applicable. All datasets used are publicly released with consent for research use established by the original data custodians.",
-    "Data Availability Statement": "CBIS-DDSM is available from The Cancer Imaging Archive at https://www.cancerimagingarchive.net/collection/cbis-ddsm. CMMD is available from The Cancer Imaging Archive at https://www.cancerimagingarchive.net/collection/cmmd. DMID is available from the original publishers as referenced. MIAS is available at http://peipa.essex.ac.uk/info/mias.html. All training code, model weights, and analysis scripts will be released at [GitHub repository, to be filled at submission] under MIT license upon publication.",
+    "Data Availability Statement": "CBIS-DDSM is available from The Cancer Imaging Archive at https://www.cancerimagingarchive.net/collection/cbis-ddsm. CMMD is available from The Cancer Imaging Archive at https://www.cancerimagingarchive.net/collection/cmmd. DMID is available from the original publishers as referenced. MIAS is available at http://peipa.essex.ac.uk/info/mias.html. All training code, model weights, and analysis scripts will be released at https://github.com/sommossgl/paper-03-density-aware-mammography under MIT license upon publication.",
     "Acknowledgments": "The authors thank the maintainers of the CBIS-DDSM, CMMD, DMID, and MIAS public mammography databases for making this cross-population study possible.",
     "Conflicts of Interest": "The authors declare no conflicts of interest.",
 }
@@ -609,9 +607,36 @@ def build():
         except KeyError:
             pass
 
-    doc.save(str(OUT))
-    print(f"Saved: {OUT}")
-    print(f"Size: {OUT.stat().st_size / 1024:.1f} KB")
+    # Save WITH line numbers (default MDPI behavior)
+    OUT_WITH = OUT.parent / "Paper-03_MDPI_Diagnostics_v4_FINAL_with_line_numbers.docx"
+    doc.save(str(OUT_WITH))
+    print(f"Saved (with line numbers): {OUT_WITH}")
+    print(f"  Size: {OUT_WITH.stat().st_size / 1024:.1f} KB")
+
+    # Save NO LINE NUMBERS version by stripping <w:lnNumType .../> from sectPr
+    import zipfile
+    import re
+    import shutil
+
+    OUT_NO = OUT.parent / "Paper-03_MDPI_Diagnostics_v4_FINAL_no_line_numbers.docx"
+    shutil.copy(OUT_WITH, OUT_NO)
+    tmp = OUT_NO.with_suffix(".tmp.docx")
+    with zipfile.ZipFile(OUT_NO, "r") as zin:
+        with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
+            for item in zin.namelist():
+                data = zin.read(item)
+                if item == "word/document.xml":
+                    text = data.decode("utf-8")
+                    text = re.sub(r"<w:lnNumType[^/]*/>", "", text)
+                    data = text.encode("utf-8")
+                zout.writestr(item, data)
+    shutil.move(tmp, OUT_NO)
+    print(f"Saved (no line numbers): {OUT_NO}")
+    print(f"  Size: {OUT_NO.stat().st_size / 1024:.1f} KB")
+
+    # Also keep the canonical OUT name (defaults to with-line-numbers per MDPI policy)
+    shutil.copy(OUT_WITH, OUT)
+    print(f"Canonical {OUT.name}: copy of with-line-numbers version")
 
 
 if __name__ == "__main__":

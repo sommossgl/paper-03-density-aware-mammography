@@ -2,7 +2,7 @@
 
 Code repository accompanying the paper:
 
-> **Mammography Foundation Models Do Not Generalize Across Populations: A Controlled Four-Country Benchmark of Five Backbones with Statistical Significance Testing and Density-Aware Loss Ablation.** Gabbualoy, S.; Phasukit, P.; Tungjitkusolmun, S. KMITL, 2026. *Manuscript submitted to MDPI Diagnostics, Special Issue "Frontline of Breast Imaging".*
+> **Mammography Foundation Models Do Not Generalize Across Populations: A Controlled Four-Country Benchmark of Five Backbones with Statistical Significance Testing and Density-Aware Loss Ablation.** Gabbualoy, S.; Phasukkit, P.; Tungjitkusolmun, S. KMITL, 2026. *Manuscript submitted to MDPI Diagnostics, Special Issue "Frontline of Breast Imaging".*
 
 ## What this codebase does
 
@@ -178,7 +178,7 @@ All 33 unit tests pass against synthetic data and sklearn references.
 A peer-reviewed paper is in preparation. Citation will be updated when the paper is accepted. For now, please cite this repository directly:
 
 ```
-Gabbualoy, S., Phasukit, P., Tungjitkusolmun, S. (2026).
+Gabbualoy, S., Phasukkit, P., Tungjitkusolmun, S. (2026).
 Mammography Foundation Models Do Not Generalize Across Populations:
 A Controlled Four-Country Benchmark.
 https://github.com/sommossgl/paper-03-density-aware-mammography
